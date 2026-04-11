@@ -1,99 +1,129 @@
-body {
+body { 
     margin: 0;
     font-family: Arial, sans-serif;
-    background: black;
 }
 
-/* CONTENEDOR VERTICAL */
+/* FONDO */
 .menu {
-    width: 750px;
-    margin: auto;
-    padding: 30px;
-    color: white;
+    width: 800px;
+    margin: 40px auto; /* espacio arriba y abajo */
+    padding: 20px;
+    color: yellow;
+    position: relative;
+
+    background: linear-gradient(135deg, #ff0000 60%, #ff7a2f 60%);
+    
+    border: 6px solid #ffd166;
     border-radius: 20px;
-
-    /* 🔥 FUEGO REALISTA */
-    background: linear-gradient(-45deg, #ff0000, #ff6a00, #ffb703, #ff3c00);
-    background-size: 400% 400%;
-    animation: fuego 6s ease infinite;
-
-    box-shadow: 0 0 40px rgba(255, 80, 0, 0.7);
+    box-shadow: 0 0 40px rgba(255, 80, 0, 0.8);
 }
 
-/* QUITAR ANIMACIÓN AL IMPRIMIR */
-@media print {
-    body {
-        background: white;
-    }
 
-    .menu {
-        animation: none;
-        box-shadow: none;
-    }
+/* LOGO DE FONDO 🔥 MÁS GRANDE */
+.menu::after {
+    content: "";
+    position: absolute;
+    width: 750px;   /* 🔥 antes 500px */
+    height: 750px;  /* 🔥 antes 500px */
+
+    background-image: url("LOGO.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    opacity: 0.10; /* 🔥 un poco más visible */
+    z-index: 0;
 }
 
-/* LOGO */
+/* EFECTO LINEAS ENCIMA */
+.menu::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.08),
+        rgba(255,255,255,0.08) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+
+    z-index: 1;
+}
+
+.header,
+.contenido {
+    position: relative;
+    z-index: 2;
+}
+
+/* HEADER */
 .header {
-    text-align: center;
+    display: flex;
+    align-items: center;
     margin-bottom: 20px;
 }
 
+/* 🔝 LOGO MÁS GRANDE */
 .logo {
-    width: 220px;
+    width: 300px; /* 🔥 antes 140px */
+    filter: drop-shadow(0 0 20px #ff6a00);
 }
 
-/* SECCIONES */
-.seccion {
-    text-align: center;
-    font-size: 30px;
-    margin: 30px 0 15px;
-    border-bottom: 3px solid white;
-    padding-bottom: 5px;
-    text-shadow: 0 0 10px yellow;
+.titulo-box {
+    background: red;
+    border: 4px solid #ffd166;
+    color: white;
+    font-weight: bold;
+    font-size: 28px;
+    padding: 12px;
+    margin-left: 20px;
+    border-radius: 15px;
 }
 
-/* ITEMS */
-.item {
+/* CONTENIDO */
+.contenido {
     display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* FILAS */
+.fila {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    margin: 18px 0;
-    padding: 10px;
-    border-radius: 10px;
-
-    background: rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255,255,255,0.2);
-
-    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.item:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px orange;
+/* TEXTO */
+.texto h2 {
+    font-size: 22px;
+    margin: 0;
+    text-shadow: 3px 3px 0 black;
 }
 
-.item div {
-    font-size: 20px;
+.texto p {
+    margin: 5px 0;
+    color: white;
 }
 
-/* SUBTEXTO */
-.item span {
-    display: block;
-    font-size: 14px;
-    color: #eee;
+/* IMAGENES */
+.img-comida {
+    width: 100px;
+    height: auto;
 }
 
-/* ICONOS */
-.icono {
-    width: 45px;
-    height: 45px;
-    object-fit: contain;
-    filter: drop-shadow(0 0 6px orange);
+/* GRUPO DOBLE */
+.grupo-img {
+    display: flex;
+    gap: 10px;
 }
 
-/* 🔥 ANIMACIÓN FUEGO */
-@keyframes fuego {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
+.grupo-img img {
+    width: 80px;
 }
