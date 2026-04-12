@@ -71,7 +71,7 @@ body {
 
 /* 🔝 LOGO MÁS GRANDE */
 .logo {
-    width: 300px; /* 🔥 antes 140px */
+    width: 400px; /* 🔥 antes 140px */
     filter: drop-shadow(0 0 20px #ff6a00);
 }
 
@@ -102,7 +102,7 @@ body {
 
 /* TEXTO */
 .texto h2 {
-    font-size: 22px;
+    font-size: 50px;
     margin: 0;
     text-shadow: 3px 3px 0 black;
 }
@@ -114,7 +114,7 @@ body {
 
 /* IMAGENES */
 .img-comida {
-    width: 100px;
+    width: 150px;
     height: auto;
 }
 
